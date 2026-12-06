@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:46Z",
-  "updated": "2026-04-19T06:12:46Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -50,43 +50,11 @@
       "description": "Active-low reset signal"
     },
     {
-      "type": "bus",
-      "direction": "slave",
-      "protocol": "TL-UL",
-      "port": "tl_i",
-      "width": 32,
-      "description": "TileLink host-to-device interface"
-    },
-    {
-      "type": "bus",
-      "direction": "master",
-      "protocol": "TL-UL",
-      "port": "tl_o",
-      "width": 32,
-      "description": "TileLink device-to-host interface"
-    },
-    {
-      "type": "data",
-      "direction": "output",
-      "protocol": "custom",
-      "port": "reg2hw",
-      "width": 32,
-      "description": "Data written to hardware registers"
-    },
-    {
-      "type": "data",
-      "direction": "input",
-      "protocol": "custom",
-      "port": "hw2reg",
-      "width": 32,
-      "description": "Data read from hardware registers"
-    },
-    {
       "type": "data",
       "direction": "input",
       "protocol": "custom",
       "port": "racl_policies_i",
-      "width": 9,
+      "width": 4,
       "description": "RACL policy input vector"
     },
     {
@@ -94,16 +62,178 @@
       "direction": "output",
       "protocol": "custom",
       "port": "racl_error_o",
-      "width": 1,
+      "width": 37,
       "description": "RACL error log output"
     },
     {
-      "type": "interrupt",
-      "direction": "output",
-      "protocol": "custom",
-      "port": "intg_err_o",
-      "width": 1,
-      "description": "Integrity check error output"
+      "name": "clk_otp_i",
+      "type": "clock",
+      "direction": "input",
+      "description": "Clock",
+      "signals": [
+        {
+          "name": "clk_otp_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "rst_otp_ni",
+      "type": "reset",
+      "direction": "input",
+      "description": "Active-low reset",
+      "signals": [
+        {
+          "name": "rst_otp_ni",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "alerts",
+      "type": "alert",
+      "protocol": "prim_alert",
+      "description": "Alert senders: fatal_error",
+      "signals": [
+        {
+          "name": "alert_rx_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "alert_tx_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "sram_otp_key",
+      "type": "signal",
+      "protocol": "otp_ctrl_pkg::sram_otp_key",
+      "description": "req_rsp req",
+      "signals": [
+        {
+          "name": "sram_otp_key_i",
+          "direction": "input",
+          "width": 258
+        },
+        {
+          "name": "sram_otp_key_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "ram_cfg",
+      "type": "signal",
+      "protocol": "prim_ram_1p_pkg::ram_1p_cfg",
+      "description": "req_rsp rsp",
+      "signals": [
+        {
+          "name": "ram_cfg_i",
+          "direction": "input",
+          "width": 13
+        },
+        {
+          "name": "ram_cfg_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "lc_escalate_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "lc_escalate_en_i",
+          "direction": "input",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_hw_debug_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "lc_hw_debug_en_i",
+          "direction": "input",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "otp_en_sram_ifetch",
+      "type": "signal",
+      "protocol": "prim_mubi_pkg::mubi8",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "otp_en_sram_ifetch_i",
+          "direction": "input",
+          "width": 8
+        }
+      ]
+    },
+    {
+      "name": "sram_rerror",
+      "type": "signal",
+      "protocol": "sram_ctrl_pkg::sram_error_t",
+      "description": "SRAM read error indicating correctable and uncorrectable ECC errors.",
+      "signals": [
+        {
+          "name": "sram_rerror_o",
+          "direction": "output",
+          "width": 34
+        }
+      ]
+    },
+    {
+      "name": "regs_tl",
+      "type": "bus",
+      "protocol": "TL-UL",
+      "direction": "slave",
+      "description": "TL-UL device port",
+      "signals": [
+        {
+          "name": "regs_tl_i",
+          "direction": "input",
+          "width": 109
+        },
+        {
+          "name": "regs_tl_o",
+          "direction": "output",
+          "width": 66
+        }
+      ]
+    },
+    {
+      "name": "ram_tl",
+      "type": "bus",
+      "protocol": "TL-UL",
+      "direction": "slave",
+      "description": "TL-UL device port",
+      "signals": [
+        {
+          "name": "ram_tl_i",
+          "direction": "input",
+          "width": 109
+        },
+        {
+          "name": "ram_tl_o",
+          "direction": "output",
+          "width": 66
+        }
+      ]
     }
   ],
   "parameters": [
@@ -153,34 +283,73 @@
   },
   "dependencies": [
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TileLink UL protocol package"
+      "name": "opentitan-lc-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:lc_ctrl_pkg"
     },
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Primitive assertions for design verification"
+      "name": "opentitan-otp-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:otp_ctrl_pkg"
     },
     {
-      "name": "prim_reg_we_check",
-      "type": "library",
-      "description": "Primitive for write enable checking"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:count"
     },
     {
-      "name": "tlul_adapter_reg",
-      "type": "core",
-      "description": "TileLink register adapter"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_sync"
     },
     {
-      "name": "tlul_cmd_intg_chk",
-      "type": "core",
-      "description": "TileLink command integrity checker"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lfsr"
     },
     {
-      "name": "tlul_rsp_intg_gen",
-      "type": "core",
-      "description": "TileLink response integrity generator"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:mubi"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:racl_error_arb"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:ram_1p_scr"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:util"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "lowrisc:tlul:adapter_sram"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "lowrisc:tlul:headers"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "lowrisc:virtual_constants:top_racl_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -511,5 +680,42 @@
         }
       ]
     }
-  ]
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/sram_ctrl_regs_reg_top.sv",
+        "rtl/sram_ctrl.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "lowrisc:prim:util",
+        "lowrisc:prim:lc_sync",
+        "lowrisc:prim:lfsr",
+        "lowrisc:prim:mubi",
+        "lowrisc:prim:count",
+        "lowrisc:prim:ram_1p_scr",
+        "lowrisc:prim:racl_error_arb",
+        "lowrisc:tlul:adapter_sram",
+        "opentitan-tlul",
+        "lowrisc:ip:sram_ctrl_pkg",
+        "lowrisc:ip:lc_ctrl_pkg",
+        "lowrisc:ip:otp_ctrl_pkg",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
+    },
+    "lowrisc:ip:sram_ctrl_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/sram_ctrl_reg_pkg.sv",
+        "rtl/sram_ctrl_pkg.sv"
+      ],
+      "depends": [
+        "lowrisc:tlul:headers",
+        "lowrisc:ip:otp_ctrl_pkg"
+      ]
+    }
+  },
+  "top_module": "sram_ctrl"
 }
